@@ -1,0 +1,68 @@
+name: CI # Continuous Integration
+
+concurrency:
+    group: ci-${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+on:
+    push:
+        branches:
+            - main
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    lint:
+        runs-on: ubuntu-latest
+        steps:
+            -   name: Checkout repository
+                uses: actions/checkout@v7
+
+            -   name: Set up uv
+                uses: astral-sh/setup-uv@v10.4.2
+                with:
+                    version: "0.14.0"
+                    enable-cache: true
+
+            -   name: Install dependencies
+                run: make sync
+
+            -   name: Run prek hooks
+                uses: j178/prek-action@v3.1.3
+                with:
+                    prek-version: "0.6.2"
+
+            -   name: Lint
+                run: make lint
+
+            -   name: Type check
+                run: make type
+
+    build-and-test:
+        runs-on: ${{ matrix.os }}
+        strategy:
+            matrix:
+                os: [ubuntu-latest, macos-latest, windows-latest]
+            fail-fast: false
+
+        steps:
+            -   name: Checkout repository
+                uses: actions/checkout@v7
+
+            -   name: Set up uv
+                uses: astral-sh/setup-uv@v10.4.2
+                with:
+                    version: "0.14.0"
+                    enable-cache: true
+
+            -   name: Install dependencies
+                run: make sync
+
+            -   name: Build
+                run: make build
+
+            -   name: Test
+                run: make test

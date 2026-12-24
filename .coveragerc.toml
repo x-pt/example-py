@@ -1,0 +1,31 @@
+[run]
+branch = true
+parallel = true
+omit = [
+    "*/.venv/*",
+    "*/tests/*",
+    "*/site-packages/*",
+]
+
+[paths]
+"example_py" = [
+    "src/example_py",
+    "*/example-py/src/example_py",
+]
+tests = [
+    "tests",
+    "*/example-py/tests",
+]
+
+[report]
+exclude_lines = [
+    "if __name__ == .__main__.:",
+    "if self.debug:",
+    "if TYPE_CHECKING:",
+    "no cov",
+    "raise NotImplementedError",
+    "pass",
+    "pragma: no cover",
+]
+show_missing = true
+precision = 2

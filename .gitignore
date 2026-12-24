@@ -1,0 +1,43 @@
+### IDE / OS ###
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+### Project Specific ###
+.ruff_cache/
+.ty_cache/
+
+### Python Bytecode ###
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+### Distribution / Packaging ###
+.Python
+build/
+dist/
+*.egg-info/
+MANIFEST
+
+### Unit Test / Coverage ###
+htmlcov/
+.pytest_cache/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+coverage.lcov
+
+### Logs ###
+*.log
+
+### Virtual Environments ###
+.env
+.venv/
+venv/
+
+### Documentation Builds ###
+docs/_build/
+site/
